@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Heartbeat Experiment</title>
+<meta name="claude:search" content="A realistic 3D human heart that beats in time with a real recorded heartbeat, switchable to a plain number or a scrolling ECG line. Has a 3 minute session timer for a self experiment on feeling alive. Similar to a biofeedback or anatomy viewer.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Rajdhani:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<main class="app">
+  <header class="top">
+    <div>
+      <h1>Heartbeat Experiment</h1>
+      <p class="sub hide-in-session" id="sourceLine">Loading recording...</p>
+    </div>
+    <div class="status"><i></i><span id="statusText">Monitor ready</span></div>
+  </header>
+
+  <section class="stage">
+    <div class="fig" id="fig">
+      <canvas id="three"></canvas>
+      <canvas id="trace" hidden></canvas>
+      <div id="num" hidden><div><b id="bpmBig">--</b><span>beats per minute</span></div></div>
+      <div class="hud" aria-hidden="true">
+        <div class="scan"></div>
+        <div class="ring" id="ring"></div>
+        <span class="br tl"></span><span class="br tr"></span><span class="br bl"></span><span class="br brr"></span>
+        <div class="tag tl"><b>Cardiac scan</b><span id="viewName">Condition A, heart</span></div>
+        <div class="tag tr hide-in-session"><b>Source</b><span id="srcName">Record 100</span></div>
+        <div class="tag bl"><b>Signal</b>Live playback</div>
+        <div class="tag br2"><b>Session</b><span id="hudTimer">3:00</span></div>
+      </div>
+      <div class="loading" id="loading">Loading heart model <span id="pct">0%</span></div>
+    </div>
+
+    <aside class="panel">
+      <div class="seg" role="group" aria-label="Condition">
+        <button data-v="heart" aria-pressed="true">A Heart</button>
+        <button data-v="number" aria-pressed="false">B Number</button>
+        <button data-v="trace" aria-pressed="false">C Line</button>
+      </div>
+
+      <div>
+        <div class="label">Heartbeat source</div>
+        <div class="seg two" role="group" aria-label="Source">
+          <button data-s="recording" aria-pressed="true">Real recording</button>
+          <button data-s="sim" aria-pressed="false">Simulated</button>
+        </div>
+      </div>
+
+      <div id="simBox" hidden>
+        <label for="bpm">Simulated rate <span id="bpmVal">64 bpm</span></label>
+        <input type="range" id="bpm" min="45" max="120" value="64">
+      </div>
+
+      <div class="row"><input type="checkbox" id="sound"><label for="sound" class="plain">Soft thump sound</label></div>
+
+      <div>
+        <div class="label">Session</div>
+        <div class="timer" id="timer">3:00</div>
+      </div>
+      <button class="btn" id="go">Start 3 minute session</button>
+      <button class="btn ghost" id="reset">Reset</button>
+      <p class="note hide-in-session">Drag the heart to turn it. Recording time <span id="recTime">0:00</span></p>
+    </aside>
+  </section>
+
+  <footer class="credits">
+    <p>Heartbeat data: MIT-BIH Arrhythmia Database, record 100, from <a href="https://physionet.org/content/mitdb/1.0.0/">PhysioNet</a> (Open Data Commons Attribution License v1.0). Moody GB, Mark RG. The impact of the MIT-BIH Arrhythmia Database. IEEE Eng in Med and Biol 20(3):45-50 (2001). Goldberger AL et al. PhysioBank, PhysioToolkit, and PhysioNet. Circulation 101(23):e215-e220 (2000).</p>
+    <p>Heart model: from <a href="https://github.com/MattSchroyer/heart">github.com/MattSchroyer/heart</a>. Original source and license unknown, see README.</p>
+  </footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
